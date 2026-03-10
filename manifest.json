@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "EduTech LockDown Browser",
+  "version": "2.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://corplms.d2l-partners.brightspace.com/*",
+    "https://learning.edutechindia.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://corplms.d2l-partners.brightspace.com/d2l/le/activities/edit/*"
+      ],
+      "js": ["content_instructor.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://corplms.d2l-partners.brightspace.com/d2l/lms/quizzing/user/*",
+        "https://corplms.d2l-partners.brightspace.com/d2l/le/*"
+      ],
+      "js": ["content_student.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
